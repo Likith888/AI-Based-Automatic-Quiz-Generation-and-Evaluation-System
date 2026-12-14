@@ -1,1 +1,0 @@
-# AI-Based-Automatic-Quiz-Generation-and-Evaluation-System

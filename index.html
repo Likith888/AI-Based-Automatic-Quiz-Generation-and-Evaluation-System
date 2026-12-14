@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project overview for an AI-powered quiz generator built with Python, Gradio, and Gemini.">
+  <title>QuizForge AI — Project</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1020;
+      color: #eef2ff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(93, 82, 214, .30), transparent 42rem),
+        radial-gradient(ellipse at 100% 35%, rgba(25, 173, 190, .16), transparent 36rem),
+        #0b1020;
+      line-height: 1.6;
+    }
+
+    a { color: #b7c4ff; }
+    a:hover { color: #fff; }
+
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .brand { color: #fff; font-weight: 750; letter-spacing: .02em; text-decoration: none; }
+    .eyebrow { color: #a9b5d1; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
+
+    main { padding: 76px 0 56px; }
+
+    .hero { max-width: 780px; }
+    h1 { margin: 14px 0; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.05; letter-spacing: -.055em; }
+    .lead { max-width: 680px; color: #c2cbe0; font-size: clamp(1.05rem, 2.4vw, 1.3rem); }
+
+    .notice {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin: 34px 0 48px;
+      padding: 18px 20px;
+      border: 1px solid rgba(255, 202, 117, .36);
+      border-radius: 16px;
+      background: rgba(255, 202, 117, .08);
+      color: #f5dfb9;
+    }
+
+    .notice strong { display: block; color: #ffe4ad; }
+    .notice p { margin: 3px 0 0; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 12px;
+      background: rgba(255,255,255,.06);
+      color: #fff;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button.primary { border-color: transparent; background: linear-gradient(110deg, #7668f4, #3e8cd6); }
+
+    section { padding: 28px 0; }
+    h2 { margin: 0 0 18px; font-size: 1.55rem; letter-spacing: -.02em; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      background: rgba(255,255,255,.045);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p, .muted { margin: 0; color: #aeb8cf; }
+    .steps { padding-left: 22px; color: #c2cbe0; }
+    .steps li { padding: 5px 0; }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255,255,255,.09);
+      color: #e5e9ff;
+      font-size: .92em;
+    }
+
+    footer { padding: 22px 0 34px; border-top: 1px solid rgba(255,255,255,.1); color: #909cb5; font-size: .9rem; }
+
+    @media (max-width: 680px) {
+      main { padding-top: 54px; }
+      .grid { grid-template-columns: 1fr; }
+      header { gap: 12px; align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">QuizForge AI</a>
+      <span class="eyebrow">B.Tech microproject · Python · Gradio</span>
+    </header>
+
+    <main>
+      <div class="hero">
+        <p class="eyebrow">AI-based quiz generation and evaluation</p>
+        <h1>Turn study material into thoughtful practice.</h1>
+        <p class="lead">
+          A student project that turns PDF notes or pasted text into multiple-choice,
+          true/false, short-answer, and mixed quizzes, with scoring and review.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/Likith888/AI-Based-Automatic-Quiz-Generation-and-Evaluation-System">View source on GitHub</a>
+          <a class="button" href="docs/PROJECT_DOCUMENTATION.md">Project documentation</a>
+        </div>
+      </div>
+
+      <aside class="notice" aria-label="Hosting limitation">
+        <div aria-hidden="true">!</div>
+        <div>
+          <strong>This GitHub Pages site is an overview, not the interactive app.</strong>
+          <p>GitHub Pages serves static files and cannot run the Python/Gradio backend or securely call Gemini. Run the application locally or deploy it to a Python-capable host to use the quiz features.</p>
+        </div>
+      </aside>
+
+      <section aria-labelledby="features-title">
+        <h2 id="features-title">What the project includes</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Four quiz formats</h3>
+            <p>Generate MCQs, true/false, short answers, or a mixed quiz with automatic or custom question distribution.</p>
+          </article>
+          <article class="card">
+            <h3>Study material processing</h3>
+            <p>Extract text from PDFs with PyMuPDF or paste notes directly, then clean and validate the content.</p>
+          </article>
+          <article class="card">
+            <h3>Hybrid evaluation</h3>
+            <p>Score objective answers in Python and use Gemini for rubric-based short-answer feedback and partial marks.</p>
+          </article>
+          <article class="card">
+            <h3>Results and review</h3>
+            <p>Review scores, question-level feedback, analytics, retakes, and CSV export in the Gradio application.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="run-title">
+        <h2 id="run-title">Run the application</h2>
+        <ol class="steps">
+          <li>Install Python 3.10 or later and the packages in <code>requirements.txt</code>.</li>
+          <li>Copy <code>.env.example</code> to <code>.env</code> and add your own Gemini API key to the local file. Never publish that key.</li>
+          <li>From the project directory, run <code>python app.py</code> and open the local Gradio URL printed in the terminal.</li>
+        </ol>
+        <p class="muted">See the README for complete setup and testing instructions.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>QuizForge AI · Static project page hosted with GitHub Pages. No API keys or quiz data are collected by this page.</p>
+    </footer>
+  </div>
+</body>
+</html>

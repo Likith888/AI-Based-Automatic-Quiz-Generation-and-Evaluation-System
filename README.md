@@ -101,21 +101,26 @@ python sample_data/generate_sample_pdf.py
 
 ## Deploy from GitHub to Hugging Face Spaces
 
-The GitHub Actions workflow deploys the `main` branch to a private Gradio Space.
+The GitHub Actions workflow deploys the `main` branch to a Hugging Face Gradio
+Space. The current workflow creates a private Space if one does not exist.
 
-1. Push this project to a GitHub repository and add the workflow at
-   `.github/workflows/deploy-space.yml`.
+1. For `smartquizai.com`, create the Space first as **Protected** with the
+   Gradio SDK. Hugging Face requires a PRO, Team, or Enterprise plan for
+   protected Spaces and custom domains. Private Spaces cannot use custom
+   domains. The deployment workflow preserves an existing Space's visibility.
 2. In GitHub, open **Settings → Secrets and variables → Actions**:
-   - Add the repository variable `HF_SPACE` with your Space ID
-     (`your-huggingface-username/your-space-name`).
-   - Add the repository secret `HF_TOKEN` with a Hugging Face access token that
-     has write permission.
+   - Add the repository variable `HF_SPACE` with the Space ID, for example
+     `Likith888/ai-quiz-generator-evaluator`.
+   - Add the repository secret `HF_TOKEN` using a Hugging Face access token
+     that has write permission.
 3. In Hugging Face, set `GEMINI_API_KEY` in the Space's **Settings → Variables
    and secrets**. Optionally set `GEMINI_MODEL` to override the default.
-4. Push to `main` or run the **Deploy to Hugging Face Space** workflow manually.
+4. Add `smartquizai.com` in the Space's **Settings → Custom Domain**, then
+   configure the DNS records Hugging Face displays for your DNS provider.
+5. Push to `main` or run the **Deploy to Hugging Face Space** workflow manually.
 
-The workflow creates the private Space if it does not exist. `.env` is excluded
-from deployment; never put API keys in GitHub source files or commit history.
+`.env` is excluded from deployment; never put API keys in GitHub source files
+or commit history.
 
 ---
 
